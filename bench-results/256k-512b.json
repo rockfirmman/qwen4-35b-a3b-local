@@ -1,0 +1,11 @@
+{
+    "tag":  "256k-512b",
+    "requested":  512,
+    "prompt_n":  469,
+    "prompt_ms":  917.1,
+    "prompt_tps":  511.4,
+    "predicted_n":  70,
+    "predicted_ms":  874.8,
+    "predicted_tps":  78.9,
+    "wall_seconds":  3
+}

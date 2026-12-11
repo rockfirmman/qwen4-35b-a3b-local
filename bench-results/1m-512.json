@@ -1,0 +1,11 @@
+﻿{
+    "tag":  "1m-512",
+    "requested":  512,
+    "prompt_n":  465,
+    "prompt_ms":  1211.9,
+    "prompt_tps":  383.7,
+    "predicted_n":  64,
+    "predicted_ms":  1147.2,
+    "predicted_tps":  54.9,
+    "wall_seconds":  2.5
+}

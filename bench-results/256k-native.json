@@ -1,0 +1,11 @@
+{
+    "tag":  "256k-native",
+    "requested":  262144,
+    "prompt_n":  209783,
+    "prompt_ms":  173084.8,
+    "prompt_tps":  1212.0,
+    "predicted_n":  32,
+    "predicted_ms":  575.3,
+    "predicted_tps":  53.9,
+    "wall_seconds":  173.8
+}

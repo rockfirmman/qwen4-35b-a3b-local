@@ -1,0 +1,40 @@
+# Strata 推理引擎（Qwen4-35B-A3B，256K 上下文，engram 常驻内存）
+# 启动：docker compose -f docker-compose.strata.yml up -d
+# 日志：docker logs -f strata-qwen4
+# API ：http://127.0.0.1:${STRATA_PORT:-8090}/v1（Bearer ${STRATA_API_KEY}）
+
+services:
+  strata:
+    image: ${STRATA_IMAGE:-ghcr.io/niko1221/strata:0.2.29-cuda13}
+    container_name: strata-qwen4
+    restart: "no"
+    ports:
+      - "127.0.0.1:${STRATA_PORT:-8090}:8080"
+    environment:
+      FAMILY: qwen4-35b-a3b
+      MODEL: UD-IQ4_XS
+      MODEL_PATH: /models
+      CONTEXT: "262144"
+      PARALLEL: "1"
+      KV: int8
+      VISION: "cpu"
+      DRAFTING: "mtp"
+      # n-gram 表（engram）整表常驻内存；WSL 下 KV 流式（kv-resident）不可用，KV 留在显存
+      STRATA_SET: "ple-io=ram"
+      API_KEY: ${STRATA_API_KEY:?set STRATA_API_KEY in .env}
+    volumes:
+      - ./models/Qwen4-35B-A3B-GGUF/UD-IQ4_XS:/models:ro
+      - ./strata/data:/data
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    shm_size: 2gb
+    stop_grace_period: 2m
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

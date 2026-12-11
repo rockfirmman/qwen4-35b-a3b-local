@@ -1,0 +1,12 @@
+{
+  "tag": "256k",
+  "model": "qwen4-35b-a3b-ud-iq4_xs",
+  "prompt_chars": 1000000,
+  "prompt_tokens": 218652,
+  "completion_tokens": 32,
+  "ttft_s": 29.546,
+  "wall_s": 29.744,
+  "prefill_tps": 7400.3,
+  "decode_tps": 156.5,
+  "text_chars": 155
+}

@@ -1,0 +1,12 @@
+{
+  "tag": "256k-mtp",
+  "model": "qwen4-35b-a3b-ud-iq4_xs",
+  "prompt_chars": 1000000,
+  "prompt_tokens": 218653,
+  "completion_tokens": 32,
+  "ttft_s": 30.588,
+  "wall_s": 30.731,
+  "prefill_tps": 7148.3,
+  "decode_tps": 217.3,
+  "text_chars": 179
+}

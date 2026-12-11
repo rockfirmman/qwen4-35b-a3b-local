@@ -1,0 +1,11 @@
+# Optional override: read model weights from the Docker named volume instead of
+# the Windows bind mount. Populate the volume once with 02b-import-models.ps1;
+# afterwards restarts load at NVMe speed instead of 9p/bash-mount speed.
+services:
+  llama-server:
+    volumes:
+      - qwen4-models:/models:ro
+
+volumes:
+  qwen4-models:
+    name: qwen4-models

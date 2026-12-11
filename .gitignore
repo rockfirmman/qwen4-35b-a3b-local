@@ -1,0 +1,21 @@
+# 模型权重（约 32GB）
+models/
+# 导出的镜像 tar（约 8GB）
+images/
+# Strata 运行时数据（模型副本、pack、状态，约 21GB）
+strata/
+# 下载日志
+models/*.log
+*.log
+# 研究/临时文件（第三方内容与抓取缓存）
+.research/
+# 本地工具与缓存
+.tools/
+.claude/
+.agents/
+skills-lock.json
+__pycache__/
+*.pyc
+# 本地环境与密钥（提交 .env.example 代替）
+.env
+.env.local

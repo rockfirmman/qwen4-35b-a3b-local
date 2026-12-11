@@ -1,0 +1,87 @@
+name: qwen4-local
+
+services:
+  llama-server:
+    image: ${LLAMA_IMAGE:-ghcr.io/ggml-org/llama.cpp:server-cuda}
+    container_name: qwen4-35b-a3b
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    volumes:
+      # 权重只读挂载；模型全部放在本项目目录下
+      - ./models:/models:ro
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    command:
+      - "-m"
+      - "/models/${MODEL_FILE}"
+      - "--alias"
+      - "qwen4-35b-a3b"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8080"
+      - "--timeout"
+      - "7200"
+      # 所有非专家层放 GPU；专家层放内存，用 GPU 缓存加速
+      - "-ngl"
+      - "999"
+      - "-cmoe"
+      - "--moe-cache-mib"
+      - "${MOE_CACHE_MIB:-9216}"
+      # 1M 原生上下文
+      - "-c"
+      - "${CTX_SIZE:-1048576}"
+      - "-b"
+      - "2048"
+      - "-ub"
+      - "512"
+      - "-np"
+      - "1"
+      - "-fa"
+      - "on"
+      # 量化 KV cache
+      - "--cache-type-k"
+      - "${KV_TYPE:-q4_0}"
+      - "--cache-type-v"
+      - "${KV_TYPE:-q4_0}"
+      # 20B n-gram 表放 CPU / 按需从磁盘读取
+      - "--load-mode"
+      - "${LOAD_MODE:-mmap}"
+      - "--lazy-mode"
+      - "${LAZY_MODE:-on}"
+      - "-ot"
+      - "per_layer_token_embd=CPU"
+      # 官方 MTP 投机解码
+      - "--spec-type"
+      - "draft-mtp"
+      - "--spec-draft-n-max"
+      - "${SPEC_DRAFT_N:-2}"
+      # OpenAI 兼容 API + Qwen4 思考内容解析
+      - "--jinja"
+      - "--reasoning-format"
+      - "deepseek"
+      - "--metrics"
+      # 模型卡推荐采样参数（thinking 模式）
+      - "--temp"
+      - "1.0"
+      - "--top-p"
+      - "0.95"
+      - "--top-k"
+      - "20"
+      - "--min-p"
+      - "0.0"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    ipc: host
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 2 bash -c '</dev/tcp/127.0.0.1/8080' || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 600s

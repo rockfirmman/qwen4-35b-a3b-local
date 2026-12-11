@@ -1,0 +1,12 @@
+{
+  "tag": "short2",
+  "model": "qwen4-35b-a3b-ud-iq4_xs",
+  "prompt_chars": 2000,
+  "prompt_tokens": 485,
+  "completion_tokens": 64,
+  "ttft_s": 0.192,
+  "wall_s": 0.5,
+  "prefill_tps": 2530.9,
+  "decode_tps": 204.0,
+  "text_chars": 318
+}

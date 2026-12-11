@@ -1,0 +1,11 @@
+﻿{
+    "tag":  "1m-warmup",
+    "requested":  128,
+    "prompt_n":  179,
+    "prompt_ms":  2832.2,
+    "prompt_tps":  63.2,
+    "predicted_n":  16,
+    "predicted_ms":  564.1,
+    "predicted_tps":  26.6,
+    "wall_seconds":  3.5
+}

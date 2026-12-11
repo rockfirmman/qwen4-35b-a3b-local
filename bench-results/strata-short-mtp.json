@@ -1,0 +1,12 @@
+{
+  "tag": "short-mtp",
+  "model": "qwen4-35b-a3b-ud-iq4_xs",
+  "prompt_chars": 2000,
+  "prompt_tokens": 482,
+  "completion_tokens": 64,
+  "ttft_s": 0.194,
+  "wall_s": 0.398,
+  "prefill_tps": 2483.7,
+  "decode_tps": 309.4,
+  "text_chars": 355
+}
